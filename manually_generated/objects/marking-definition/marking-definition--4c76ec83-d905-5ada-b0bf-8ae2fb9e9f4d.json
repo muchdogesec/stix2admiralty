@@ -4,11 +4,7 @@
     "id": "marking-definition--4c76ec83-d905-5ada-b0bf-8ae2fb9e9f4d",
     "created": "2020-01-01T00:00:00.000Z",
     "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-    "definition_type": "statement",
-    "definition": {
-        "statement": "Admiralty Information Credibility 3: Possibly true."
-    },
-    "name": "Admiralty Information Credibility 3",
+    "name": "Admiralty Information Credibility: 3 - Possibly true",
     "extensions": {
         "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
             "extension_type": "property-extension",

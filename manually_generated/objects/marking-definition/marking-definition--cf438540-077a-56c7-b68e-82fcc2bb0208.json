@@ -4,11 +4,7 @@
     "id": "marking-definition--cf438540-077a-56c7-b68e-82fcc2bb0208",
     "created": "2020-01-01T00:00:00.000Z",
     "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-    "definition_type": "statement",
-    "definition": {
-        "statement": "Admiralty Source Reliability A: Completely reliable."
-    },
-    "name": "Admiralty Source Reliability A",
+    "name": "Admiralty Source Reliability: A - Completely reliable",
     "extensions": {
         "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
             "extension_type": "property-extension",

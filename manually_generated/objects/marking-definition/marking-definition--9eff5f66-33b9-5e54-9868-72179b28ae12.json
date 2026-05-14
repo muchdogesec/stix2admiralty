@@ -4,11 +4,7 @@
     "id": "marking-definition--9eff5f66-33b9-5e54-9868-72179b28ae12",
     "created": "2020-01-01T00:00:00.000Z",
     "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-    "definition_type": "statement",
-    "definition": {
-        "statement": "Admiralty Source Reliability E: Unreliable."
-    },
-    "name": "Admiralty Source Reliability E",
+    "name": "Admiralty Source Reliability: E - Unreliable",
     "extensions": {
         "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
             "extension_type": "property-extension",

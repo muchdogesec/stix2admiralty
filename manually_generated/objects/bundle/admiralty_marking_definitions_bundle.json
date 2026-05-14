@@ -1,6 +1,6 @@
 {
     "type": "bundle",
-    "id": "bundle--f407baab-3bc8-5d15-be32-bddd96c51397",
+    "id": "bundle--b70a729f-a168-5cd5-a536-3c1fd7c34e6e",
     "objects": [
         {
             "type": "extension-definition",
@@ -65,11 +65,7 @@
             "id": "marking-definition--0a48adab-e7d5-5354-8a41-abf199fe2628",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Information Credibility 5: Improbable."
-            },
-            "name": "Admiralty Information Credibility 5",
+            "name": "Admiralty Information Credibility: 5 - Improbable",
             "extensions": {
                 "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
                     "extension_type": "property-extension",
@@ -88,11 +84,7 @@
             "id": "marking-definition--223ecfcc-22ce-5ece-b91c-a05a53a91959",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Source Reliability D: Not usually reliable."
-            },
-            "name": "Admiralty Source Reliability D",
+            "name": "Admiralty Source Reliability: D - Not usually reliable",
             "extensions": {
                 "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
                     "extension_type": "property-extension",
@@ -111,11 +103,7 @@
             "id": "marking-definition--2244db4b-ee29-5b8c-bed4-c7ac784c647a",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Information Credibility 6: Truth cannot be judged."
-            },
-            "name": "Admiralty Information Credibility 6",
+            "name": "Admiralty Information Credibility: 6 - Truth cannot be judged",
             "extensions": {
                 "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
                     "extension_type": "property-extension",
@@ -134,11 +122,7 @@
             "id": "marking-definition--2462b621-0825-5879-917c-082e0394bcf4",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Information Credibility 1: Confirmed by other sources."
-            },
-            "name": "Admiralty Information Credibility 1",
+            "name": "Admiralty Information Credibility: 1 - Confirmed by other sources",
             "extensions": {
                 "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
                     "extension_type": "property-extension",
@@ -157,11 +141,7 @@
             "id": "marking-definition--3545f856-c5f5-5d2f-a1ae-102e0b6028b2",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Source Reliability C: Fairly reliable."
-            },
-            "name": "Admiralty Source Reliability C",
+            "name": "Admiralty Source Reliability: C - Fairly reliable",
             "extensions": {
                 "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
                     "extension_type": "property-extension",
@@ -180,11 +160,7 @@
             "id": "marking-definition--4c76ec83-d905-5ada-b0bf-8ae2fb9e9f4d",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Information Credibility 3: Possibly true."
-            },
-            "name": "Admiralty Information Credibility 3",
+            "name": "Admiralty Information Credibility: 3 - Possibly true",
             "extensions": {
                 "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
                     "extension_type": "property-extension",
@@ -218,11 +194,7 @@
             "id": "marking-definition--9cf59b27-57f8-5250-98f4-16c462d5652c",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Information Credibility 2: Probably true."
-            },
-            "name": "Admiralty Information Credibility 2",
+            "name": "Admiralty Information Credibility: 2 - Probably true",
             "extensions": {
                 "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
                     "extension_type": "property-extension",
@@ -241,11 +213,7 @@
             "id": "marking-definition--9eff5f66-33b9-5e54-9868-72179b28ae12",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Source Reliability E: Unreliable."
-            },
-            "name": "Admiralty Source Reliability E",
+            "name": "Admiralty Source Reliability: E - Unreliable",
             "extensions": {
                 "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
                     "extension_type": "property-extension",
@@ -264,11 +232,7 @@
             "id": "marking-definition--adebda39-90c9-5ac0-9107-c26d86a6c3d8",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Source Reliability F: Reliability cannot be judged."
-            },
-            "name": "Admiralty Source Reliability F",
+            "name": "Admiralty Source Reliability: F - Reliability cannot be judged",
             "extensions": {
                 "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
                     "extension_type": "property-extension",
@@ -287,11 +251,7 @@
             "id": "marking-definition--b3cd9dd0-9081-5cbe-84d0-ef5bc11b8b13",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Source Reliability B: Usually reliable."
-            },
-            "name": "Admiralty Source Reliability B",
+            "name": "Admiralty Source Reliability: B - Usually reliable",
             "extensions": {
                 "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
                     "extension_type": "property-extension",
@@ -310,11 +270,7 @@
             "id": "marking-definition--c36a018d-bc8e-57a4-a39d-9e7e31d1bc17",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Information Credibility 4: Doubtful."
-            },
-            "name": "Admiralty Information Credibility 4",
+            "name": "Admiralty Information Credibility: 4 - Doubtful",
             "extensions": {
                 "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
                     "extension_type": "property-extension",
@@ -333,11 +289,7 @@
             "id": "marking-definition--cf438540-077a-56c7-b68e-82fcc2bb0208",
             "created": "2020-01-01T00:00:00.000Z",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-            "definition_type": "statement",
-            "definition": {
-                "statement": "Admiralty Source Reliability A: Completely reliable."
-            },
-            "name": "Admiralty Source Reliability A",
+            "name": "Admiralty Source Reliability: A - Completely reliable",
             "extensions": {
                 "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
                     "extension_type": "property-extension",

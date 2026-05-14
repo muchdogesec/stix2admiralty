@@ -4,11 +4,7 @@
     "id": "marking-definition--3545f856-c5f5-5d2f-a1ae-102e0b6028b2",
     "created": "2020-01-01T00:00:00.000Z",
     "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-    "definition_type": "statement",
-    "definition": {
-        "statement": "Admiralty Source Reliability C: Fairly reliable."
-    },
-    "name": "Admiralty Source Reliability C",
+    "name": "Admiralty Source Reliability: C - Fairly reliable",
     "extensions": {
         "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
             "extension_type": "property-extension",

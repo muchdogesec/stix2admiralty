@@ -126,8 +126,7 @@ Two in-memory dictionaries define the generated content:
 For each Admiralty code, the script builds a `marking-definition` object with:
 
 - a deterministic STIX ID
-- a human-readable `name`
-- a STIX `definition.statement`
+- a human-readable `name` including the code and description
 - an `extensions` block containing the Admiralty-specific code and description
 - two fixed `object_marking_refs`
 

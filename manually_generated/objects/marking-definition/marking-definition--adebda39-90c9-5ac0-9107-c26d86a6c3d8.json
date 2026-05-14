@@ -4,11 +4,7 @@
     "id": "marking-definition--adebda39-90c9-5ac0-9107-c26d86a6c3d8",
     "created": "2020-01-01T00:00:00.000Z",
     "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-    "definition_type": "statement",
-    "definition": {
-        "statement": "Admiralty Source Reliability F: Reliability cannot be judged."
-    },
-    "name": "Admiralty Source Reliability F",
+    "name": "Admiralty Source Reliability: F - Reliability cannot be judged",
     "extensions": {
         "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
             "extension_type": "property-extension",

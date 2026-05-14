@@ -125,7 +125,7 @@ def read_json_from_url(url: str) -> dict:
 
 
 def make_information_credibility_marking(code: str, description: str) -> dict:
-    name = f"Admiralty Information Credibility {code}"
+    name = f"Admiralty Information Credibility: {code} - {description}"
 
     return {
         "type": "marking-definition",
@@ -136,10 +136,6 @@ def make_information_credibility_marking(code: str, description: str) -> dict:
         ),
         "created": CREATED,
         "created_by_ref": CREATED_BY_REF,
-        "definition_type": "statement",
-        "definition": {
-            "statement": f"{name}: {description}."
-        },
         "name": name,
         "extensions": {
             INFO_EXTENSION_DEFINITION_ID: {
@@ -156,7 +152,7 @@ def make_information_credibility_marking(code: str, description: str) -> dict:
 
 
 def make_source_reliability_marking(code: str, description: str) -> dict:
-    name = f"Admiralty Source Reliability {code}"
+    name = f"Admiralty Source Reliability: {code} - {description}"
 
     return {
         "type": "marking-definition",
@@ -167,10 +163,6 @@ def make_source_reliability_marking(code: str, description: str) -> dict:
         ),
         "created": CREATED,
         "created_by_ref": CREATED_BY_REF,
-        "definition_type": "statement",
-        "definition": {
-            "statement": f"{name}: {description}."
-        },
         "name": name,
         "extensions": {
             SOURCE_EXTENSION_DEFINITION_ID: {

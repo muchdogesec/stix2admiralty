@@ -4,11 +4,7 @@
     "id": "marking-definition--0a48adab-e7d5-5354-8a41-abf199fe2628",
     "created": "2020-01-01T00:00:00.000Z",
     "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-    "definition_type": "statement",
-    "definition": {
-        "statement": "Admiralty Information Credibility 5: Improbable."
-    },
-    "name": "Admiralty Information Credibility 5",
+    "name": "Admiralty Information Credibility: 5 - Improbable",
     "extensions": {
         "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
             "extension_type": "property-extension",

@@ -4,11 +4,7 @@
     "id": "marking-definition--2244db4b-ee29-5b8c-bed4-c7ac784c647a",
     "created": "2020-01-01T00:00:00.000Z",
     "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
-    "definition_type": "statement",
-    "definition": {
-        "statement": "Admiralty Information Credibility 6: Truth cannot be judged."
-    },
-    "name": "Admiralty Information Credibility 6",
+    "name": "Admiralty Information Credibility: 6 - Truth cannot be judged",
     "extensions": {
         "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
             "extension_type": "property-extension",
