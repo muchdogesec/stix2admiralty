@@ -62,9 +62,6 @@ STIX2EXTENSIONS_MARKING_DEFINITION_URL = (
     "objects/marking-definition/stix2extensions.json"
 )
 
-BUNDLE_FILE = OBJECTS_BUNDLE_DIR / "admiralty_marking_definitions_bundle.json"
-
-
 INFORMATION_CREDIBILITY = {
     "1": "Confirmed by other sources",
     "2": "Probably true",
@@ -246,11 +243,12 @@ def main() -> None:
     ]
 
     bundle = make_bundle(bundle_objects)
+    bundle_file = OBJECTS_BUNDLE_DIR / f"{bundle['id']}.json"
 
-    write_json(BUNDLE_FILE, bundle)
+    write_json(bundle_file, bundle)
 
     print(f"Wrote {len(marking_definitions)} marking-definition objects")
-    print(f"Wrote bundle: {BUNDLE_FILE}")
+    print(f"Wrote bundle: {bundle_file}")
     print(f"Bundle ID: {bundle['id']}")
 
 
