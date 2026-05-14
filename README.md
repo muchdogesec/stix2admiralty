@@ -79,13 +79,13 @@ objects and then write:
 - individual `marking-definition` JSON files to
   `manually_generated/objects/marking-definition/`
 - a bundle file to
-  `manually_generated/objects/bundle/admiralty_marking_definitions_bundle.json`
+  `manually_generated/objects/bundle/bundle--<uuid>.json`
 
 Example output:
 
 ```text
 Wrote 12 marking-definition objects
-Wrote bundle: /path/to/repo/manually_generated/objects/bundle/admiralty_marking_definitions_bundle.json
+Wrote bundle: /path/to/repo/manually_generated/objects/bundle/bundle--<uuid>.json
 Bundle ID: bundle--...
 ```
 
@@ -172,8 +172,11 @@ manually_generated/objects/marking-definition/
   ...
 
 manually_generated/objects/bundle/
-  admiralty_marking_definitions_bundle.json
+  bundle--<uuid>.json
 ```
+
+blog/representing_admiralty_codes_in_stix/
+
 
 ## Support
 
@@ -182,3 +185,7 @@ manually_generated/objects/bundle/
 ## License
 
 [Apache 2.0](/LICENSE).
+
+## Useful supporting links
+
+* [Representing Admiralty Codes in STIX Without Giving Up Interoperability](https://www.dogesec.com/blog/representing_admiralty_codes_in_stix/)
