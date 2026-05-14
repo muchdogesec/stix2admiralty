@@ -13,6 +13,8 @@ The script generates:
 - 6 `marking-definition` objects for Admiralty information credibility (`1`-`6`)
 - 6 `marking-definition` objects for Admiralty source reliability (`A`-`F`)
 - 1 STIX `bundle` containing:
+  - the DOGESEC identity object
+  - the shared `stix2extensions` marking-definition object
   - the two extension-definition input objects
   - all generated marking-definition objects
 
@@ -37,14 +39,16 @@ required.
 
 ## External inputs
 
-The script pulls these two extension-definition objects directly from:
+The script pulls these upstream STIX objects directly from GitHub:
 
-- [marking_definition_admiralty_information_credibility.json](https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/manually_generated/extension-definitions/properties/marking_definition_admiralty_information_credibility.json)
-- [marking_definition_admiralty_source_reliability.json](https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/manually_generated/extension-definitions/properties/marking_definition_admiralty_source_reliability.json)
-
-Those files live in the `stix2extensions` repository here:
-
-- [muchdogesec/stix2extensions: manually_generated/extension-definitions/properties](https://github.com/muchdogesec/stix2extensions/tree/main/manually_generated/extension-definitions/properties)
+- DOGESEC identity:
+  [dogesec.json](https://raw.githubusercontent.com/muchdogesec/stix4doge/main/objects/identity/dogesec.json)
+- `stix2extensions` marking-definition:
+  [stix2extensions.json](https://raw.githubusercontent.com/muchdogesec/stix4doge/a74e8bb804de6e009b280c77908ff1526a07f952/objects/marking-definition/stix2extensions.json)
+- Admiralty information credibility extension-definition:
+  [marking_definition_admiralty_information_credibility.json](https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/manually_generated/extension-definitions/properties/marking_definition_admiralty_information_credibility.json)
+- Admiralty source reliability extension-definition:
+  [marking_definition_admiralty_source_reliability.json](https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/manually_generated/extension-definitions/properties/marking_definition_admiralty_source_reliability.json)
 
 ## Repository layout used for outputs
 
@@ -96,7 +100,7 @@ The script defines fixed values for:
 - STIX `spec_version`: `2.1`
 - the `created_by_ref`
 - the two extension-definition IDs used in generated objects
-- the raw GitHub URLs for the two extension-definition input objects
+- the raw GitHub URLs for the four upstream input objects
 
 ### 2. Admiralty code maps
 
@@ -122,8 +126,7 @@ Two in-memory dictionaries define the generated content:
 For each Admiralty code, the script builds a `marking-definition` object with:
 
 - a deterministic STIX ID
-- a human-readable `name`
-- a STIX `definition.statement`
+- a human-readable `name` including the code and description
 - an `extensions` block containing the Admiralty-specific code and description
 - two fixed `object_marking_refs`
 
@@ -132,19 +135,19 @@ extension-definition IDs and different extension property names.
 
 ### 4. File naming
 
-Each generated marking definition is written to a separate JSON file:
+Each generated marking definition is written to a separate JSON file named
+after the STIX object ID:
 
-- information credibility:
-  `marking_definition_admiralty_information_credibility_<code>.json`
-- source reliability:
-  `marking_definition_admiralty_source_reliability_<code>.json`
+- `marking-definition--<uuid>.json`
 
-Source reliability codes are lowercased in filenames, so `A` becomes `a`.
+This keeps filenames stable and directly traceable to the object they contain.
 
 ### 5. Bundle creation
 
 The script then creates a STIX bundle containing:
 
+- the downloaded DOGESEC identity object
+- the downloaded `stix2extensions` marking-definition object
 - the downloaded information credibility extension-definition object
 - the downloaded source reliability extension-definition object
 - all generated marking-definition objects
@@ -164,18 +167,9 @@ After a successful run, you should have:
 
 ```text
 manually_generated/objects/marking-definition/
-  marking_definition_admiralty_information_credibility_1.json
-  marking_definition_admiralty_information_credibility_2.json
-  marking_definition_admiralty_information_credibility_3.json
-  marking_definition_admiralty_information_credibility_4.json
-  marking_definition_admiralty_information_credibility_5.json
-  marking_definition_admiralty_information_credibility_6.json
-  marking_definition_admiralty_source_reliability_a.json
-  marking_definition_admiralty_source_reliability_b.json
-  marking_definition_admiralty_source_reliability_c.json
-  marking_definition_admiralty_source_reliability_d.json
-  marking_definition_admiralty_source_reliability_e.json
-  marking_definition_admiralty_source_reliability_f.json
+  marking-definition--<uuid>.json
+  marking-definition--<uuid>.json
+  ...
 
 manually_generated/objects/bundle/
   admiralty_marking_definitions_bundle.json
