@@ -70,7 +70,7 @@ exist, the script will create them.
 From the repository root:
 
 ```bash
-python3 generate-objects.py
+PYTHONPATH=. python3 generate-objects.py
 ```
 
 If GitHub is reachable, the script will download the extension-definition input
