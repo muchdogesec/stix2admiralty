@@ -1,0 +1,4 @@
+requests
+stix2extensions
+stix2
+pydantic

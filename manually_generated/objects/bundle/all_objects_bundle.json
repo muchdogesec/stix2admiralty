@@ -1,20 +1,24 @@
 {
     "type": "bundle",
-    "id": "bundle--b70a729f-a168-5cd5-a536-3c1fd7c34e6e",
+    "id": "bundle--e8e8b846-7db6-5104-bdb5-0740c043e010",
     "objects": [
         {
             "type": "extension-definition",
             "spec_version": "2.1",
-            "id": "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11",
+            "id": "extension-definition--5b93a453-445f-5fd6-9035-1d8fd3f8188b",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "created": "2020-01-01T00:00:00.000Z",
             "modified": "2020-01-01T00:00:00.000Z",
-            "name": "MarkingDefinitionAdmiraltyInformationCredibilityPropertyExtension",
-            "description": "This extension adds new properties to Marking Definition objects to capture Admiralty Information Credibility.",
-            "schema": "https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/manually_generated/schemas/properties/marking-definition-admiralty-information-credibility.json",
+            "name": "Marking Definition Admiralty Source Reliability",
+            "description": "This extension adds new properties to Marking Definition objects to capture Admiralty source reliability.",
+            "schema": "https://downloads.ctibutler.com/admiralty-codes/schemas/properties/marking-definition-admiralty-source-reliability.json",
             "version": "1.0",
             "extension_types": [
                 "property-extension"
+            ],
+            "extension_properties": [
+                "admiralty_source_reliability",
+                "admiralty_source_reliability_description"
             ],
             "object_marking_refs": [
                 "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487",
@@ -24,16 +28,20 @@
         {
             "type": "extension-definition",
             "spec_version": "2.1",
-            "id": "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797",
+            "id": "extension-definition--684bccf7-abc1-5315-ba05-33c5371cc0a6",
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "created": "2020-01-01T00:00:00.000Z",
             "modified": "2020-01-01T00:00:00.000Z",
-            "name": "MarkingDefinitionAdmiraltySourceReliabilityPropertyExtension",
-            "description": "This extension adds new properties to Marking Definition objects to capture Admiralty Source Reliability.",
-            "schema": "https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/manually_generated/schemas/properties/marking-definition-admiralty-source-reliability.json",
+            "name": "Marking Definition Admiralty Information Credibility",
+            "description": "This extension adds new properties to Marking Definition objects to capture Admiralty information credibility.",
+            "schema": "https://downloads.ctibutler.com/admiralty-codes/schemas/properties/marking-definition-admiralty-information-credibility.json",
             "version": "1.0",
             "extension_types": [
                 "property-extension"
+            ],
+            "extension_properties": [
+                "admiralty_information_credibility",
+                "admiralty_information_credibility_description"
             ],
             "object_marking_refs": [
                 "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487",
@@ -67,7 +75,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Information Credibility: 5 - Improbable",
             "extensions": {
-                "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
+                "extension-definition--684bccf7-abc1-5315-ba05-33c5371cc0a6": {
                     "extension_type": "property-extension",
                     "admiralty_information_credibility": "5",
                     "admiralty_information_credibility_description": "Improbable"
@@ -86,7 +94,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Source Reliability: D - Not usually reliable",
             "extensions": {
-                "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
+                "extension-definition--5b93a453-445f-5fd6-9035-1d8fd3f8188b": {
                     "extension_type": "property-extension",
                     "admiralty_source_reliability": "D",
                     "admiralty_source_reliability_description": "Not usually reliable"
@@ -105,7 +113,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Information Credibility: 6 - Truth cannot be judged",
             "extensions": {
-                "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
+                "extension-definition--684bccf7-abc1-5315-ba05-33c5371cc0a6": {
                     "extension_type": "property-extension",
                     "admiralty_information_credibility": "6",
                     "admiralty_information_credibility_description": "Truth cannot be judged"
@@ -124,7 +132,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Information Credibility: 1 - Confirmed by other sources",
             "extensions": {
-                "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
+                "extension-definition--684bccf7-abc1-5315-ba05-33c5371cc0a6": {
                     "extension_type": "property-extension",
                     "admiralty_information_credibility": "1",
                     "admiralty_information_credibility_description": "Confirmed by other sources"
@@ -143,7 +151,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Source Reliability: C - Fairly reliable",
             "extensions": {
-                "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
+                "extension-definition--5b93a453-445f-5fd6-9035-1d8fd3f8188b": {
                     "extension_type": "property-extension",
                     "admiralty_source_reliability": "C",
                     "admiralty_source_reliability_description": "Fairly reliable"
@@ -162,7 +170,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Information Credibility: 3 - Possibly true",
             "extensions": {
-                "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
+                "extension-definition--684bccf7-abc1-5315-ba05-33c5371cc0a6": {
                     "extension_type": "property-extension",
                     "admiralty_information_credibility": "3",
                     "admiralty_information_credibility_description": "Possibly true"
@@ -196,7 +204,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Information Credibility: 2 - Probably true",
             "extensions": {
-                "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
+                "extension-definition--684bccf7-abc1-5315-ba05-33c5371cc0a6": {
                     "extension_type": "property-extension",
                     "admiralty_information_credibility": "2",
                     "admiralty_information_credibility_description": "Probably true"
@@ -215,7 +223,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Source Reliability: E - Unreliable",
             "extensions": {
-                "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
+                "extension-definition--5b93a453-445f-5fd6-9035-1d8fd3f8188b": {
                     "extension_type": "property-extension",
                     "admiralty_source_reliability": "E",
                     "admiralty_source_reliability_description": "Unreliable"
@@ -234,7 +242,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Source Reliability: F - Reliability cannot be judged",
             "extensions": {
-                "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
+                "extension-definition--5b93a453-445f-5fd6-9035-1d8fd3f8188b": {
                     "extension_type": "property-extension",
                     "admiralty_source_reliability": "F",
                     "admiralty_source_reliability_description": "Reliability cannot be judged"
@@ -253,7 +261,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Source Reliability: B - Usually reliable",
             "extensions": {
-                "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
+                "extension-definition--5b93a453-445f-5fd6-9035-1d8fd3f8188b": {
                     "extension_type": "property-extension",
                     "admiralty_source_reliability": "B",
                     "admiralty_source_reliability_description": "Usually reliable"
@@ -272,7 +280,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Information Credibility: 4 - Doubtful",
             "extensions": {
-                "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
+                "extension-definition--684bccf7-abc1-5315-ba05-33c5371cc0a6": {
                     "extension_type": "property-extension",
                     "admiralty_information_credibility": "4",
                     "admiralty_information_credibility_description": "Doubtful"
@@ -291,7 +299,7 @@
             "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
             "name": "Admiralty Source Reliability: A - Completely reliable",
             "extensions": {
-                "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
+                "extension-definition--5b93a453-445f-5fd6-9035-1d8fd3f8188b": {
                     "extension_type": "property-extension",
                     "admiralty_source_reliability": "A",
                     "admiralty_source_reliability_description": "Completely reliable"

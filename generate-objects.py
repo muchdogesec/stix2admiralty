@@ -8,9 +8,11 @@ import urllib.request
 from pathlib import Path
 
 from stix2admiralty import (
+    build_extension_definitions,
     deterministic_stix_id,
     make_marking_definitions,
 )
+from stix2admiralty.admiralty.generate import write_schemas_and_extension_definitions
 
 REPO_ROOT = Path(__file__).resolve().parent
 
@@ -23,18 +25,6 @@ OBJECTS_EXTENSION_DEFINITION_DIR = (
 )
 
 OBJECTS_BUNDLE_DIR = REPO_ROOT / "manually_generated" / "objects" / "bundle"
-
-INFO_EXTENSION_DEFINITION_URL = (
-    "https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/"
-    "manually_generated/extension-definitions/properties/"
-    "marking_definition_admiralty_information_credibility.json"
-)
-
-SOURCE_EXTENSION_DEFINITION_URL = (
-    "https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/"
-    "manually_generated/extension-definitions/properties/"
-    "marking_definition_admiralty_source_reliability.json"
-)
 
 DOGESEC_IDENTITY_URL = (
     "https://stix4doge.dogesec.com/stix4doge/" "objects/identity/dogesec.json"
@@ -111,8 +101,11 @@ def main() -> None:
     OBJECTS_MARKING_DEFINITION_DIR.mkdir(parents=True, exist_ok=True)
     OBJECTS_BUNDLE_DIR.mkdir(parents=True, exist_ok=True)
 
-    information_extension_definition = read_json_from_url(INFO_EXTENSION_DEFINITION_URL)
-    source_extension_definition = read_json_from_url(SOURCE_EXTENSION_DEFINITION_URL)
+    write_schemas_and_extension_definitions(REPO_ROOT)
+
+    information_extension_definition, source_extension_definition = (
+        build_extension_definitions()
+    )
     dogesec_identity = read_json_from_url(DOGESEC_IDENTITY_URL)
     stix2extensions_marking_definition = read_json_from_url(
         STIX2EXTENSIONS_MARKING_DEFINITION_URL
@@ -121,7 +114,11 @@ def main() -> None:
     marking_definitions = make_marking_definitions()
 
     for marking_definition, _type in marking_definitions:
-        filename = OBJECTS_MARKING_DEFINITION_DIR / _type / (marking_definition['id'] + ".json")
+        filename = (
+            OBJECTS_MARKING_DEFINITION_DIR
+            / _type
+            / (marking_definition["id"] + ".json")
+        )
         write_json(filename, marking_definition)
 
     for extension_definition in [
@@ -129,7 +126,7 @@ def main() -> None:
         source_extension_definition,
     ]:
         filename = OBJECTS_EXTENSION_DEFINITION_DIR / (
-            extension_definition['id'] + ".json"
+            extension_definition["id"] + ".json"
         )
         write_json(filename, extension_definition)
 
@@ -143,8 +140,10 @@ def main() -> None:
 
     bundle = make_bundle(bundle_objects)
     bundle_file = OBJECTS_BUNDLE_DIR / f"{bundle['id']}.json"
+    static_bundle_name = OBJECTS_BUNDLE_DIR / "all_objects_bundle.json"
 
     write_json(bundle_file, bundle)
+    write_json(static_bundle_name, bundle)
 
     print(f"Wrote {len(marking_definitions)} marking-definition objects")
     print(f"Wrote bundle: {bundle_file}")

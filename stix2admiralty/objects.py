@@ -1,5 +1,9 @@
 """Canonical Admiralty marking-definition object generation."""
 
+from .admiralty import (
+    MarkingDefinitionAdmiraltyInformationCredibilityPropertyExtension,
+    MarkingDefinitionAdmiraltySourceReliabilityPropertyExtension,
+)
 from .ids import (
     information_credibility_marking_id,
     source_reliability_marking_id,
@@ -10,10 +14,14 @@ SPEC_VERSION = "2.1"
 CREATED_BY_REF = "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5"
 
 INFO_EXTENSION_DEFINITION_ID = (
-    "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11"
+    MarkingDefinitionAdmiraltyInformationCredibilityPropertyExtension.extension_definition[
+        "id"
+    ]
 )
 SOURCE_EXTENSION_DEFINITION_ID = (
-    "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797"
+    MarkingDefinitionAdmiraltySourceReliabilityPropertyExtension.extension_definition[
+        "id"
+    ]
 )
 
 OBJECT_MARKING_REFS = [

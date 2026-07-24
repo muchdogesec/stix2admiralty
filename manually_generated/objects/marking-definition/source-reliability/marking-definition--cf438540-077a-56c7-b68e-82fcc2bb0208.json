@@ -6,7 +6,7 @@
     "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
     "name": "Admiralty Source Reliability: A - Completely reliable",
     "extensions": {
-        "extension-definition--cdb5a8fd-b8df-4a7a-ae21-a07fed723797": {
+        "extension-definition--5b93a453-445f-5fd6-9035-1d8fd3f8188b": {
             "extension_type": "property-extension",
             "admiralty_source_reliability": "A",
             "admiralty_source_reliability_description": "Completely reliable"

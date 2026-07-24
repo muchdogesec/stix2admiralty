@@ -1,0 +1,170 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "admiralty_source_reliability": {
+                        "const": "A"
+                    }
+                },
+                "required": [
+                    "admiralty_source_reliability"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_source_reliability_description": {
+                        "const": "Completely reliable"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_source_reliability": {
+                        "const": "B"
+                    }
+                },
+                "required": [
+                    "admiralty_source_reliability"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_source_reliability_description": {
+                        "const": "Usually reliable"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_source_reliability": {
+                        "const": "C"
+                    }
+                },
+                "required": [
+                    "admiralty_source_reliability"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_source_reliability_description": {
+                        "const": "Fairly reliable"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_source_reliability": {
+                        "const": "D"
+                    }
+                },
+                "required": [
+                    "admiralty_source_reliability"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_source_reliability_description": {
+                        "const": "Not usually reliable"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_source_reliability": {
+                        "const": "E"
+                    }
+                },
+                "required": [
+                    "admiralty_source_reliability"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_source_reliability_description": {
+                        "const": "Unreliable"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_source_reliability": {
+                        "const": "F"
+                    }
+                },
+                "required": [
+                    "admiralty_source_reliability"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_source_reliability_description": {
+                        "const": "Reliability cannot be judged"
+                    }
+                }
+            }
+        }
+    ],
+    "description": "This extension adds new properties to Marking Definition objects to capture Admiralty source reliability.",
+    "properties": {
+        "extension_type": {
+            "const": "property-extension",
+            "examples": [
+                "property-extension"
+            ],
+            "title": "Extension Type",
+            "type": "string"
+        },
+        "admiralty_source_reliability": {
+            "description": "Admiralty source reliability code.",
+            "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+            ],
+            "examples": [
+                "A"
+            ],
+            "title": "Admiralty Source Reliability",
+            "type": "string"
+        },
+        "admiralty_source_reliability_description": {
+            "description": "Human-readable meaning of the Admiralty source reliability code.",
+            "enum": [
+                "Completely reliable",
+                "Usually reliable",
+                "Fairly reliable",
+                "Not usually reliable",
+                "Unreliable",
+                "Reliability cannot be judged"
+            ],
+            "examples": [
+                "Completely reliable"
+            ],
+            "title": "Admiralty Source Reliability Description",
+            "type": "string"
+        }
+    },
+    "required": [
+        "extension_type",
+        "admiralty_source_reliability"
+    ],
+    "title": "marking-definition-admiralty-source-reliability",
+    "type": "object",
+    "$id": "https://downloads.ctibutler.com/admiralty-codes/schemas/properties/marking-definition-admiralty-source-reliability.json"
+}

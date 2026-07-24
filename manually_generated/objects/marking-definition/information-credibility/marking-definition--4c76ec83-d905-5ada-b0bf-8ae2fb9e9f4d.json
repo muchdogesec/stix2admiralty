@@ -6,7 +6,7 @@
     "created_by_ref": "identity--9779a2db-f98c-5f4b-8d08-8ee04e02dbb5",
     "name": "Admiralty Information Credibility: 3 - Possibly true",
     "extensions": {
-        "extension-definition--88c675ee-098f-4502-8108-5167d24a5e11": {
+        "extension-definition--684bccf7-abc1-5315-ba05-33c5371cc0a6": {
             "extension_type": "property-extension",
             "admiralty_information_credibility": "3",
             "admiralty_information_credibility_description": "Possibly true"

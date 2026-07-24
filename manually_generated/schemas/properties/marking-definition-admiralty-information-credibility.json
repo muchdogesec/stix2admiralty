@@ -1,0 +1,170 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false,
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "admiralty_information_credibility": {
+                        "const": "1"
+                    }
+                },
+                "required": [
+                    "admiralty_information_credibility"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_information_credibility_description": {
+                        "const": "Confirmed by other sources"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_information_credibility": {
+                        "const": "2"
+                    }
+                },
+                "required": [
+                    "admiralty_information_credibility"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_information_credibility_description": {
+                        "const": "Probably true"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_information_credibility": {
+                        "const": "3"
+                    }
+                },
+                "required": [
+                    "admiralty_information_credibility"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_information_credibility_description": {
+                        "const": "Possibly true"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_information_credibility": {
+                        "const": "4"
+                    }
+                },
+                "required": [
+                    "admiralty_information_credibility"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_information_credibility_description": {
+                        "const": "Doubtful"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_information_credibility": {
+                        "const": "5"
+                    }
+                },
+                "required": [
+                    "admiralty_information_credibility"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_information_credibility_description": {
+                        "const": "Improbable"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "admiralty_information_credibility": {
+                        "const": "6"
+                    }
+                },
+                "required": [
+                    "admiralty_information_credibility"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "admiralty_information_credibility_description": {
+                        "const": "Truth cannot be judged"
+                    }
+                }
+            }
+        }
+    ],
+    "description": "This extension adds new properties to Marking Definition objects to capture Admiralty information credibility.",
+    "properties": {
+        "extension_type": {
+            "const": "property-extension",
+            "examples": [
+                "property-extension"
+            ],
+            "title": "Extension Type",
+            "type": "string"
+        },
+        "admiralty_information_credibility": {
+            "description": "Admiralty information credibility code.",
+            "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+            ],
+            "examples": [
+                "1"
+            ],
+            "title": "Admiralty Information Credibility",
+            "type": "string"
+        },
+        "admiralty_information_credibility_description": {
+            "description": "Human-readable meaning of the Admiralty information credibility code.",
+            "enum": [
+                "Confirmed by other sources",
+                "Probably true",
+                "Possibly true",
+                "Doubtful",
+                "Improbable",
+                "Truth cannot be judged"
+            ],
+            "examples": [
+                "Confirmed by other sources"
+            ],
+            "title": "Admiralty Information Credibility Description",
+            "type": "string"
+        }
+    },
+    "required": [
+        "extension_type",
+        "admiralty_information_credibility"
+    ],
+    "title": "marking-definition-admiralty-information-credibility",
+    "type": "object",
+    "$id": "https://downloads.ctibutler.com/admiralty-codes/schemas/properties/marking-definition-admiralty-information-credibility.json"
+}

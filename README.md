@@ -4,18 +4,23 @@ This repository contains a small Python generator that builds STIX 2.1
 `marking-definition` objects for the Admiralty source reliability and
 information credibility scales, then packages them into a STIX bundle.
 
-The entrypoint is [`generate-objects.py`](/Users/dgreenwood/Documents/repos/dogesec/stix2admiralty/generate-objects.py).
+The importable package is [`stix2admiralty/`](stix2admiralty/), and the
+entrypoint script is [`generate-objects.py`](generate-objects.py).
 
 ## What the script does
 
 The script generates:
 
+- 2 `extension-definition` objects (Admiralty information credibility and
+  source reliability), built in-process from
+  [`stix2admiralty/admiralty/`](stix2admiralty/admiralty/) -- no network access
+  required
 - 6 `marking-definition` objects for Admiralty information credibility (`1`-`6`)
 - 6 `marking-definition` objects for Admiralty source reliability (`A`-`F`)
 - 1 STIX `bundle` containing:
   - the DOGESEC identity object
   - the shared `stix2extensions` marking-definition object
-  - the two extension-definition input objects
+  - the two extension-definition objects
   - all generated marking-definition objects
 
 The generated objects are deterministic:
@@ -31,24 +36,31 @@ control and downstream automation.
 ## Requirements
 
 - Python 3.9 or newer
-- Network access to GitHub so the script can download the two required
-  extension-definition JSON objects from `muchdogesec/stix2extensions`
+- The packages in [`requirements.txt`](requirements.txt) (`stix2extensions` and
+  its dependencies), used to build the extension-definition objects in-process
+- Network access to `stix4doge.dogesec.com` so the script can download the
+  DOGESEC identity object and the shared `stix2extensions` marking-definition
+  object bundled alongside the generated objects
 
-The script only uses the Python standard library, so no package installation is
-required.
+Set up a virtual environment and install dependencies:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
 
 ## External inputs
 
-The script pulls these upstream STIX objects directly from GitHub:
+The script pulls these upstream STIX objects directly over the network:
 
 - DOGESEC identity:
   [dogesec.json](https://raw.githubusercontent.com/muchdogesec/stix4doge/main/objects/identity/dogesec.json)
 - `stix2extensions` marking-definition:
   [stix2extensions.json](https://raw.githubusercontent.com/muchdogesec/stix4doge/a74e8bb804de6e009b280c77908ff1526a07f952/objects/marking-definition/stix2extensions.json)
-- Admiralty information credibility extension-definition:
-  [marking_definition_admiralty_information_credibility.json](https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/manually_generated/extension-definitions/properties/marking_definition_admiralty_information_credibility.json)
-- Admiralty source reliability extension-definition:
-  [marking_definition_admiralty_source_reliability.json](https://raw.githubusercontent.com/muchdogesec/stix2extensions/main/manually_generated/extension-definitions/properties/marking_definition_admiralty_source_reliability.json)
+
+The two Admiralty extension-definition objects are **not** downloaded -- they
+are built locally by [`stix2admiralty/admiralty/`](stix2admiralty/admiralty/)
+using the `stix2extensions` automodel framework.
 
 ## Repository layout used for outputs
 
@@ -58,24 +70,40 @@ this structure:
 ```text
 manually_generated/
   objects/
+    extension-definition/
     marking-definition/
     bundle/
+  schemas/
+    properties/
+  extension-definitions/
+    properties/
 ```
 
-If the `objects/marking-definition` or `objects/bundle` directories do not
-exist, the script will create them.
+`schemas/properties/` and `extension-definitions/properties/` hold the raw
+JSON Schema and extension-definition files produced directly from the
+`stix2admiralty/admiralty/` models (mirroring the layout used by the upstream
+`stix2extensions` repo); `objects/extension-definition/` holds the same
+extension-definition objects bundled alongside the marking-definitions.
+
+If these directories do not exist, the script will create them.
 
 ## How to run it
 
-From the repository root:
+From the repository root, using the project virtual environment:
 
 ```bash
-PYTHONPATH=. python3 generate-objects.py
+PYTHONPATH=. .venv/bin/python3 generate-objects.py
 ```
 
-If GitHub is reachable, the script will download the extension-definition input
-objects and then write:
+The script builds the two extension-definition objects locally, downloads the
+DOGESEC identity and `stix2extensions` marking-definition objects, and then
+writes:
 
+- the JSON Schema + extension-definition property files to
+  `manually_generated/schemas/properties/` and
+  `manually_generated/extension-definitions/properties/`
+- the two `extension-definition` JSON files to
+  `manually_generated/objects/extension-definition/`
 - individual `marking-definition` JSON files to
   `manually_generated/objects/marking-definition/`
 - a bundle file to
@@ -84,6 +112,10 @@ objects and then write:
 Example output:
 
 ```text
+Wrote /path/to/repo/manually_generated/schemas/properties/marking-definition-admiralty-information-credibility.json
+Wrote /path/to/repo/manually_generated/extension-definitions/properties/marking_definition_admiralty_information_credibility.json
+Wrote /path/to/repo/manually_generated/schemas/properties/marking-definition-admiralty-source-reliability.json
+Wrote /path/to/repo/manually_generated/extension-definitions/properties/marking_definition_admiralty_source_reliability.json
 Wrote 12 marking-definition objects
 Wrote bundle: /path/to/repo/manually_generated/objects/bundle/bundle--<uuid>.json
 Bundle ID: bundle--...
@@ -99,8 +131,10 @@ The script defines fixed values for:
 - a fixed `created` timestamp: `2020-01-01T00:00:00.000Z`
 - STIX `spec_version`: `2.1`
 - the `created_by_ref`
-- the two extension-definition IDs used in generated objects
-- the raw GitHub URLs for the four upstream input objects
+- the two extension-definition IDs used in generated objects, read from the
+  locally built extension-definition objects (see below) rather than hardcoded
+- the raw URLs for the two upstream input objects (identity and
+  `stix2extensions` marking-definition) that are still fetched over the network
 
 ### 2. Admiralty code maps
 
@@ -148,8 +182,7 @@ The script then creates a STIX bundle containing:
 
 - the downloaded DOGESEC identity object
 - the downloaded `stix2extensions` marking-definition object
-- the downloaded information credibility extension-definition object
-- the downloaded source reliability extension-definition object
+- the two locally built extension-definition objects
 - all generated marking-definition objects
 
 Before assigning a bundle ID, it:
@@ -166,6 +199,10 @@ This means the bundle ID is content-derived and reproducible.
 After a successful run, you should have:
 
 ```text
+manually_generated/objects/extension-definition/
+  extension-definition--<uuid>.json
+  extension-definition--<uuid>.json
+
 manually_generated/objects/marking-definition/
   marking-definition--<uuid>.json
   marking-definition--<uuid>.json
@@ -175,8 +212,24 @@ manually_generated/objects/bundle/
   bundle--<uuid>.json
 ```
 
-blog/representing_admiralty_codes_in_stix/
+## Package layout
 
+- [`stix2admiralty/objects.py`](stix2admiralty/objects.py) -- builds the
+  Admiralty `marking-definition` objects
+- [`stix2admiralty/ids.py`](stix2admiralty/ids.py) -- deterministic STIX ID
+  helpers
+- [`stix2admiralty/admiralty/`](stix2admiralty/admiralty/) -- builds the two
+  Admiralty `extension-definition` objects locally via the `stix2extensions`
+  automodel framework (no network access)
+
+
+## Development / tests
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+PYTHONPATH=. .venv/bin/pytest
+```
 
 ## Support
 
