@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "manually_generated/objects/*/*.json"
+      - "manually_generated/objects/*/*/*.json"
   workflow_dispatch:
 
 permissions:
@@ -30,8 +31,10 @@ jobs:
       - name: Sync JSON files
         shell: bash
         run: |
+          cd manually_generated
           aws s3 sync . "s3://${S3_BUCKET_NAME}/admiralty-codes/" \
             --endpoint-url "${S3_ENDPOINT_URL}" \
             --delete \
             --exclude "*" \
-            --include "manually_generated/objects/*/*.json"
+            --recursive \
+            --include "*.json"
