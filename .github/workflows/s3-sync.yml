@@ -30,7 +30,7 @@ jobs:
       - name: Sync JSON files
         shell: bash
         run: |
-          aws s3 sync . "s3://${S3_BUCKET_NAME}/admiralty/" \
+          aws s3 sync . "s3://${S3_BUCKET_NAME}/admiralty-codes/" \
             --endpoint-url "${S3_ENDPOINT_URL}" \
             --delete \
             --exclude "*" \
