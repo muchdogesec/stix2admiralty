@@ -34,6 +34,4 @@ jobs:
           cd manually_generated
           aws s3 sync . "s3://${S3_BUCKET_NAME}/admiralty-codes/" \
             --endpoint-url "${S3_ENDPOINT_URL}" \
-            --delete \
-            --exclude "*" \
-            --include "objects/*/*.json" --include "objects/*/*/*.json"
+            --delete
