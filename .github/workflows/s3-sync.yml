@@ -36,5 +36,4 @@ jobs:
             --endpoint-url "${S3_ENDPOINT_URL}" \
             --delete \
             --exclude "*" \
-            --recursive \
-            --include "*.json"
+            --include "objects/*/*.json" --include "objects/*/*/*.json"
