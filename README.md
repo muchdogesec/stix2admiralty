@@ -178,10 +178,6 @@ manually_generated/objects/bundle/
 blog/representing_admiralty_codes_in_stix/
 
 
-## Support
-
-[Minimal support provided via the DOGESEC community](https://community.dogesec.com).
-
 ## License
 
 [Apache 2.0](/LICENSE).
